@@ -23,14 +23,26 @@ int load_words(const char *path, char words[][MAX_LEN]) {
     }
     fclose(fp);
     return count;
+/* 틀린 횟수(0~6)에 따라 행맨 그림 출력 */
+void draw_hangman(int wrong) {
+    printf("\n  +---+\n");
+    printf("  |   %c\n", wrong >= 1 ? 'O' : ' ');
+    printf("  |  %c%c%c\n",
+           wrong >= 3 ? '/' : ' ',
+           wrong >= 2 ? '|' : ' ',
+           wrong >= 4 ? '\\' : ' ');
+    printf("  |  %c %c\n",
+           wrong >= 5 ? '/' : ' ',
+           wrong >= 6 ? '\\' : ' ');
+    printf("  |\n=====\n");
 }
-
 int main(void) {
-    static char words[MAX_WORDS][MAX_LEN];
-    int n = load_words("data/words.txt", words);
-    printf("읽은 단어 수: %d\n", n);
-    for (int i = 0; i < n; i++) printf("%s\n", words[i]);
+    for (int i = 0; i <= MAX_WRONG; i++) {
+        printf("틀린 횟수: %d", i);
+        draw_hangman(i);
+    }
     return 0;
 }
+
 
 
