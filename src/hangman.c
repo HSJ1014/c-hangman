@@ -23,6 +23,7 @@ int load_words(const char *path, char words[][MAX_LEN]) {
     }
     fclose(fp);
     return count;
+}
 /* 틀린 횟수(0~6)에 따라 행맨 그림 출력 */
 void draw_hangman(int wrong) {
     printf("\n  +---+\n");
