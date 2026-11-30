@@ -69,6 +69,11 @@ int play_round(const char *word, int streak, int *gained) {
         /* 한 줄 입력을 받아 첫 글자를 소문자로 변환 */
         char line[64];
         if (fgets(line, sizeof(line), stdin) == NULL) return 0;
+	        if (strchr(line, '\n') == NULL) {   /* 입력이 너무 길면 남은 글자를 버림 */
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) { }
+        }
+
 	if (strlen(line) > 2) { printf(">> 한 글자만 입력하세요.\n"); continue; }
         char c = tolower((unsigned char)line[0]);
 
