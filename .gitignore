@@ -2,3 +2,4 @@ hangman
 hangman.exe
 *.o
 .DS_Store
+*.save
