@@ -3,3 +3,5 @@ hangman.exe
 *.o
 .DS_Store
 *.save
+
+data/highscore.txt
