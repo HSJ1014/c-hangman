@@ -103,6 +103,26 @@ int play_round(const char *word, int streak, int *gained) {
     return 0;
 }
 
+/* 최고 점수를 파일에서 읽어 온다. 파일이 없거나 숫자를 못 읽으면 0을 반환 */
+int load_highscore(void) {
+    FILE *fp = fopen("data/highscore.txt", "r");
+    int best = 0;
+
+    if (fp == NULL) return 0;                      /* 파일이 없으면 0점 */
+    if (fscanf(fp, "%d", &best) != 1) best = 0;    /* 숫자를 못 읽으면 0점 */
+    fclose(fp);
+    return best;
+}
+
+/* 최고 점수를 파일에 저장한다 (기존 내용은 덮어씀) */
+void save_highscore(int score) {
+    FILE *fp = fopen("data/highscore.txt", "w");
+
+    if (fp == NULL) return;                        /* 저장에 실패하면 조용히 넘어감 */
+    fprintf(fp, "%d\n", score);
+    fclose(fp);
+}
+
 int main(void) {
     /* 단어를 저장할 배열을 정적 할당하고 단어 파일 로드 */
     static char words[MAX_WORDS][MAX_LEN];
@@ -153,6 +173,15 @@ int main(void) {
         /* 한 세션의 결과 출력 */
         printf("\n===== 게임 결과 =====\n");
         printf("성공한 게임 수: %d\n최종 점수: %d\n", wins, total_score);
+
+        /* 최고 점수 비교 및 저장 */
+        int best = load_highscore();
+        if (total_score > best) {
+            best = total_score;
+            save_highscore(best);
+            printf("*** 새로운 최고 점수입니다! ***\n");
+        }
+        printf("최고 점수: %d\n", best);
 
         /* 'y'를 입력하면 처음부터 다시 시작 */
         printf("\n게임을 계속하시겠습니까? (y/n): ");
