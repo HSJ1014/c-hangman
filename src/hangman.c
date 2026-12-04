@@ -117,10 +117,27 @@ int main(void) {
     /* 실패할 때까지 연속 진행 후 재시작 여부를 묻는 루프 */
     do {
         int wins = 0, total_score = 0;
+	int used[MAX_WORDS] = {0};   /* 단어별 출제 여부 (0: 아직 안 나옴, 1: 이미 나옴) */
+        int used_count = 0;          /* 이번 게임에서 지금까지 출제된 단어 수 */
 
         printf("\n===== HANGMAN 시작! 실패할 때까지 계속됩니다 =====\n");
         while (1) {                                   /* 실패 전까지 자동 반복 */
-            const char *word = words[rand() % n];     /* 무작위 단어 선택 */
+	            /* 모든 단어를 한 번씩 출제했으면 출제 기록을 초기화 */
+            if (used_count == n) {
+                memset(used, 0, sizeof(used));
+                used_count = 0;
+            }
+
+            /* 아직 나오지 않은 단어가 뽑힐 때까지 다시 뽑기 */
+            int idx;
+            do {
+                idx = rand() % n;
+            } while (used[idx]);
+            used[idx] = 1;               /* 뽑힌 단어를 출제 완료로 표시 */
+            used_count++;
+
+            const char *word = words[idx];   /* 무작위 단어 선택 (중복 없음) */
+
             int gained = 0;
 
             if (play_round(word, wins, &gained)) {
