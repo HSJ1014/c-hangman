@@ -227,9 +227,13 @@ docs/ # 스크린샷, 추가 자료
 
 8. 참고문헌
 행맨 규칙: 나무위키:행맨(놀이)
-Git, GitHub 사용법(Mac): 성시니, 왕초보! Github 사용법 (Mac os)
+왕초보! Github 사용법 (Mac os)  작성자: 성시니
+GitHub 파일 업로드 방법 정리(Mac) 작성자: 강준호
 AI 어시스턴트 활용 내역
 Git push 오류와 코드 버그의 원인을 설명받고, 수정 방향에 대한 힌트를 참고하였습니다.
 폴더 구조 등을 보기 쉽게 표시하는 기호를 추천받았습니다.
 README 초안의 오류(함수 이름, 틀린 설명)와 보고서 문맥을 점검받았습니다.
 README.md 서식 정리와 일부 문서 작성에 도움을 받았습니다.
+9. 저작권
+GitHub 파일 업로드 방법 정리(Mac):https://velog.io/@mpfo0106/%EA%B9%83%ED%97%88%EB%B8%8C-Github-%ED%8C%8C%EC%9D%BC-%EC%97%85%EB%A1%9C%EB%93%9C-%EB%B0%A9%EB%B2%95-%EC%A0%95%EB%A6%AC
+왕초보! Github 사용법 (Mac os):https://sin0824.tistory.com/8#google_vignette
